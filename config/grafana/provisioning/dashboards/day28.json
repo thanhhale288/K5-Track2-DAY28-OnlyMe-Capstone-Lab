@@ -1,0 +1,542 @@
+{
+  "uid": "day28-lab",
+  "title": "Trợ lý dữ liệu nội bộ — Day28",
+  "tags": [
+    "day28"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Trạng thái scrape các service",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": false,
+          "instant": true,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Tuổi heartbeat bronze (giây)",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - day28_bronze_heartbeat_timestamp_seconds",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": false,
+          "instant": true,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Bronze chạy thành công 10 phút gần nhất",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(day28_http_requests_total{service=\"pipeline\",path=\"/steps/bronze\",status=\"200\"}[10m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": false,
+          "instant": true,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Cảnh báo đang bật",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(ALERTS{alertstate=\"firing\"}) or vector(0)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": false,
+          "instant": true,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Pipeline: request/giây theo đường dẫn",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (path, status) (rate(day28_http_requests_total{service=\"pipeline\"}[5m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Pipeline: độ trễ p95",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, path) (rate(day28_http_request_seconds_bucket{service=\"pipeline\"}[5m])))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Agent: request/giây theo đường dẫn",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (path, status) (rate(day28_http_requests_total{service=\"agent-api\"}[5m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Agent: độ trễ p95 (gồm cả vòng gọi LLM và công cụ)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, path) (rate(day28_http_request_seconds_bucket{service=\"agent-api\"}[5m])))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Agent: lỗi 5xx/giây",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 8,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(day28_http_requests_total{service=\"agent-api\",status=~\"5..\"}[5m])) or vector(0)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Bộ nhớ RSS theo service (bytes)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 21,
+        "w": 8,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "process_resident_memory_bytes{job=~\"pipeline|agent-api|litellm|qdrant|prometheus\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "CPU theo service (lõi)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 21,
+        "w": 8,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(process_cpu_seconds_total{job=~\"pipeline|agent-api|litellm|qdrant|prometheus\"}[5m])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Thời gian scrape (giây)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 12,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "scrape_duration_seconds",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Số metric LiteLLM đang xuất",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 27,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count({job=\"litellm\"})",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": false,
+          "instant": true,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Qdrant: số series theo job",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 27,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count by (job) ({job=\"qdrant\"})",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Bảng cảnh báo đang bật",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 33,
+        "w": 24,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ALERTS{alertstate=\"firing\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "range": true,
+          "instant": true,
+          "legendFormat": "{{job}} {{path}} {{status}}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+groups:
+  - name: day28-slo
+    rules:
+      - alert: PipelineStalled
+        expr: (time() - day28_bronze_heartbeat_timestamp_seconds > 180) or absent_over_time(day28_bronze_heartbeat_timestamp_seconds[3m])
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Bronze không có heartbeat quá 3 phút (pipeline dừng hoặc Airflow không chạy)"
+      - alert: ScrapeDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Không scrape được job {{ $labels.job }}"

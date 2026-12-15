@@ -1,0 +1,11 @@
+# Demo chuỗi đầy đủ (chạy thật trên stack đã dựng lại từ volume trống)
+1. Trước khi sửa CRM: {"account_id": "C-0005", "name": "Khách hàng 0005", "region": "Hà Nội", "credit_limit_vnd": 3446000000, "revenue_confirmed_vnd": 5400000, "order_count": 2, "gold_version": 4}
+2. Sửa CRM C-0005: hạn mức 3446000000 -> 3447000000 (Postgres WAL -> Debezium -> Kafka)
+3. Sau 4.4s: gold_version 4 -> 5, hạn mức Gold = 3447000000
+4. Hỏi agent (analyst): tools=['read_crm', 'query_gold', 'get_lineage'] | trả lời: **Hạn mức hiện tại của C-0005: 3.447.000.000 VND** (≈ 3,45 tỷ VND)  - **Nguồn:** phiên bản **Gold v5** — đây cũng là phiên bản Gold hiện hành (digest `92dbca79…`, published 2026-12-15, 199 tài khoản). - **Đối chiếu:** CRM cũng ghi nhận cùng giá trị 3.447.000.0
+5. Tạo yêu cầu: approval_ids=[9] (chưa ghi ERP)
+6. Analyst khác duyệt: HTTP 200, {"approval_id": 9, "status": "approved", "request_id": "R-1005", "erp_status": "submitted"}
+7. Kiểm quyền duyệt: người tạo tự duyệt -> HTTP 403? (xem mục 6); viewer duyệt -> HTTP 403
+8. ERP: R-1005 submitted
+9. Langfuse: 1 trace cho phiên demo-1797338917; trace id = 3eff965d581f03ad; tên = agent-chat
+   span công cụ: tool:get_lineage, tool:query_gold, tool:read_crm

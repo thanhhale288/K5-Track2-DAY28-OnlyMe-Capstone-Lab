@@ -1,0 +1,23 @@
+# docker stats --no-stream (vin-day28), Apple M1 Pro, Colima VM 12 GiB / 6 CPU
+vin-day28-agent-api-1	41.71MiB / 768MiB	0.36%
+vin-day28-airflow-1	1.115GiB / 1.5GiB	16.23%
+vin-day28-clickhouse-1	454.9MiB / 1GiB	4.59%
+vin-day28-connect-1	506.6MiB / 1.5GiB	17.79%
+vin-day28-embed-1	694.5MiB / 2GiB	0.31%
+vin-day28-gateway-1	47.04MiB / 512MiB	0.26%
+vin-day28-grafana-1	88.52MiB / 400MiB	0.26%
+vin-day28-kafka-1	551.9MiB / 1.5GiB	5.11%
+vin-day28-langfuse-web-1	922.1MiB / 1.5GiB	1.60%
+vin-day28-langfuse-worker-1	316.8MiB / 1GiB	10.62%
+vin-day28-litellm-1	851.7MiB / 1GiB	0.33%
+vin-day28-mcp-actions-1	47.13MiB / 512MiB	1.26%
+vin-day28-mcp-data-1	63.57MiB / 512MiB	0.29%
+vin-day28-mcp-knowledge-1	47.11MiB / 512MiB	0.28%
+vin-day28-minio-1	155.4MiB / 512MiB	0.07%
+vin-day28-pipeline-1	112.2MiB / 1GiB	0.28%
+vin-day28-postgres-1	142.1MiB / 1GiB	1.73%
+vin-day28-prometheus-1	36.68MiB / 320MiB	0.40%
+vin-day28-qdrant-1	42.69MiB / 512MiB	0.29%
+vin-day28-redis-1	7.129MiB / 192MiB	0.43%
+vin-day28-research-agent-1	47.85MiB / 512MiB	0.56%
+vin-day28-sandbox-runner-1	36.01MiB / 384MiB	0.54%
