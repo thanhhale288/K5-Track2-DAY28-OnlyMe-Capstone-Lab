@@ -1,0 +1,28 @@
+
+## Cảnh báo khi dừng pipeline (docker compose stop pipeline)
+0s firing=- pending=-
+20s firing=- pending=ScrapeDown
+40s firing=- pending=ScrapeDown
+60s firing=- pending=ScrapeDown
+80s firing=ScrapeDown pending=-
+100s firing=ScrapeDown pending=-
+120s firing=ScrapeDown pending=-
+140s firing=ScrapeDown pending=-
+160s firing=ScrapeDown pending=-
+180s firing=ScrapeDown pending=PipelineStalled
+200s firing=ScrapeDown pending=PipelineStalled
+220s firing=ScrapeDown pending=PipelineStalled
+240s firing=PipelineStalled|ScrapeDown pending=-
+260s firing=PipelineStalled|ScrapeDown pending=-
+280s firing=PipelineStalled|ScrapeDown pending=-
+300s firing=PipelineStalled|ScrapeDown pending=-
+320s firing=PipelineStalled|ScrapeDown pending=-
+340s firing=PipelineStalled|ScrapeDown pending=-
+360s firing=PipelineStalled|ScrapeDown pending=-
+380s firing=PipelineStalled|ScrapeDown pending=-
+400s firing=PipelineStalled|ScrapeDown pending=-
+
+Sau khi start lại pipeline: alerts = none, pipeline /health = 200.
+
+## Langfuse
+{"agent_chat_traces": 14, "sample_trace_observations": ["tool:search_documents"], "sample_trace_name": "agent-chat", "sample_trace_session": "analyst-a:t10-1797337844"}

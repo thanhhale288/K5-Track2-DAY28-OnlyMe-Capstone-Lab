@@ -1,4 +1,65 @@
-# Capstone Day 28 · Trợ lý dữ liệu nội bộ (repo học viên)
+# OnlyMe · Capstone Day 28 — Trợ lý dữ liệu nội bộ
+
+Nhóm OnlyMe. Bài làm một người: Lê Thanh Hà (MSV 2A202603901). Xem `TEAM.md`.
+
+## Chạy từ máy trống
+
+```bash
+python3 scripts/make_env.py      # tạo .env và .llm.env (bí mật sinh ngẫu nhiên, không ghi đè)
+# mở .llm.env, điền DEEPSEEK_API_KEY (hoặc khóa nhà cung cấp khác và đổi LLM_MODEL trong .env)
+make up                          # build và chạy 23 container; bootstrap nạp schema, seed, connector, Gold, tài liệu
+make test                        # 10 case chấp nhận (tests/acceptance.py)
+make ps                          # trạng thái container
+make down                        # dừng, giữ volume
+make clean                       # dừng và xóa volume (dựng lại từ đầu)
+```
+
+Yêu cầu: Docker (đã kiểm trên macOS Apple M1 Pro, Colima 12 GiB RAM, 6 CPU), Python 3.
+
+## Bảng cổng (chỉ bind 127.0.0.1)
+
+| Cổng | Service | Ghi chú |
+|---|---|---|
+| 28101 | postgres | pgvector, wal_level=logical |
+| 28102 / 28103 | minio / console | bucket lake, docs, checkpoints, langfuse |
+| 28104 | qdrant | API key |
+| 28105 | litellm | gateway model, alias llm và embed |
+| 28106 | prometheus | scrape, alert PipelineStalled và ScrapeDown |
+| 28107 | connect | Kafka Connect REST (Debezium) |
+| 28108 | airflow | DAG day28_data, day28_docs |
+| 28109 | pipeline | Bronze/Silver/Contract/Gold/Publish, docs, search |
+| 28110 / 28111 / 28112 | mcp-data / mcp-knowledge / mcp-actions | MCP JSON-RPC, JWT |
+| 28113 | gateway | JWT, định tuyến tới MCP và research |
+| 28114 | research-agent | A2A (/.well-known/agent.json, /tasks) |
+| 28115 | agent-api | /chat, /approvals/{id}, /metrics |
+| 28116 | grafana | dashboard Trợ lý dữ liệu nội bộ — Day28 |
+| 28117 | langfuse-web | project day28 |
+
+Kafka, ClickHouse, Redis, sandbox-runner và embed không mở cổng ra máy host.
+
+## Cấu trúc
+
+- `compose.yaml`, `Makefile`, `.env.example`: hạ tầng và cấu hình.
+- `db/`: init role/database, schema, seed (sinh bằng `scripts/gen_seed.py`).
+- `pipeline/`, `airflow/`, `connect/`, `contracts/`, `data/docs/`: lakehouse, CDC, contract, tài liệu.
+- `mcpsrv/`, `agent/`, `sandbox/`, `embed/`: MCP/gateway/A2A, agent-api, sandbox, embedding.
+- `config/`: LiteLLM, Prometheus (alert), Grafana (provisioning).
+- `tests/`: acceptance (10 case) và kiểm tra CP1–CP4.
+- `evidence/`: log thật CP1–CP7, ba lần `make test`, demo. `evidence/screenshots/`: Grafana và Langfuse.
+- `submission/REPORT.md`: báo cáo theo mẫu 11 mục.
+- `docs/reconstructed/`: đặc tả nhóm tự dựng lại (đặc tả gốc không đọc được).
+
+## Ghi chú
+
+- Ngưỡng hợp đồng (SMB 500.000.000 VND, ENT 5.000.000.000 VND) và các port là giả định, ghi trong `docs/reconstructed/`.
+- Thay vLLM bằng service `embed` (sentence-transformers), vì vLLM không chạy trên macOS ARM.
+- Langfuse tạo project và khóa API bằng biến `LANGFUSE_INIT_*` từ `.env`/`.llm.env`.
+
+---
+
+# Đề bài gốc (giữ nguyên)
+
+## Capstone Day 28 · Trợ lý dữ liệu nội bộ (repo học viên)
 
 Nhóm 3–6 người dựng lại **toàn bộ** một nền tảng "trợ lý dữ liệu nội bộ" chạy bằng Docker Compose trên laptop, rồi nộp **link repo công khai** lên LMS.
 

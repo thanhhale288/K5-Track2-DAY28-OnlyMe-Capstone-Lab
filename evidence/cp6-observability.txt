@@ -1,0 +1,4 @@
+# CP6 — observability (Prometheus, Grafana, Langfuse, alerts)
+Targets: agent-api=up, litellm=up, pipeline=up, prometheus=up, qdrant=up
+Grafana dashboards: Trợ lý dữ liệu nội bộ — Day28 | số panel: 15
+Langfuse health: 200

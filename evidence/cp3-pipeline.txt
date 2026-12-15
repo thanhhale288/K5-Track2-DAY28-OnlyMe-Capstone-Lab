@@ -1,0 +1,20 @@
+CP3 (Lakehouse + Airflow) · 2026-12-15T11:56:28.194Z
+
+Kiểm tra: python3 tests/cp3_check.py (chạy thật trên pipeline + Postgres + MinIO + Qdrant + LiteLLM embed)
+PASS A. Gold có bản ghi C-0002  [gold_version=5]
+PASS B. sửa nguồn -> gold_version tăng  [5 -> 6]
+PASS B. sửa nguồn -> GET /facts đổi hạn mức  [432000000]
+PASS C. contract_check trả 422 khi vượt trần SMB  [{'bronze': 200, 'silver': 200, 'contract': 422}]
+PASS C. silver_to_gold bị chặn (409) khi contract chưa đạt  [{'detail': 'contract chưa đạt, không xây Gold'}]
+PASS C. Gold không đổi khi contract lỗi  [gold_version=6]
+PASS C. sửa lại -> contract xanh, Gold công bố  [{'bronze': 200, 'silver': 200, 'contract': 200, 'gold': 200, 'publish': 200}]
+PASS D. khách đã xóa không còn trong Gold  [HTTP 404]
+PASS E. chạy lại bronze 2 lần: không có sự kiện mới  [0, 0]
+PASS F. nạp tài liệu vào Qdrant  [{'docs': 3}]
+PASS F. tìm kiếm (analyst) trả tài liệu tín dụng ở vị trí 1  [DOC-CREDIT-01]
+PASS F. tìm kiếm (viewer) không thấy tài liệu chỉ dành cho analyst  [[{'score': 0.39616412, 'doc_id': 'DOC-CREDIT-01', 'role': 'viewer', 'title': 'Điều kiện nâng hạn mức tín dụng', 'text': 'Khách hàng được xem xét nâng hạn mức kh]
+
+Airflow (DAG day28_data, lịch mỗi phút), run scheduled__2026-12-15T11:54:00 khi C-0004 vượt trần SMB:
+  bronze=success, silver_build=success, contract_check=failed, silver_to_gold=upstream_failed, publish=upstream_failed
+Run kế tiếp sau khi sửa lại C-0004: success (scheduled__2026-12-15T11:55:00)
+DAG day28_docs: lịch mỗi 10 phút, task embed_and_index_docs (đã unpause)

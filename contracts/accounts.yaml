@@ -1,0 +1,7 @@
+name: accounts_v1
+description: Hạn mức tín dụng không được vượt trần theo phân khúc (giả định của nhóm).
+max_credit_limit_by_segment:
+  SMB: 500000000
+  ENT: 5000000000
+required_columns: [account_id, name, region, segment, credit_limit_vnd]
+on_violation: block_publish_and_quarantine

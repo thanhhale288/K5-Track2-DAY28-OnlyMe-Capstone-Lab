@@ -1,0 +1,17 @@
+{
+  "name": "day28-pg",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "cdc_user",
+    "database.password": "${CDC_PASSWORD}",
+    "database.dbname": "day28",
+    "topic.prefix": "vin",
+    "plugin.name": "pgoutput",
+    "publication.name": "day28_publication",
+    "slot.name": "day28_slot",
+    "table.include.list": "crm.accounts,erp.orders,erp.credit_requests",
+    "snapshot.mode": "initial"
+  }
+}

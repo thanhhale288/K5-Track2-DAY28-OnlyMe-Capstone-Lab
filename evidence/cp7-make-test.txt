@@ -1,0 +1,42 @@
+# CP7 — make test x3 trên stack dựng từ volume trống (make clean && make up)
+# Thời gian mỗi lần: 51s, 50s, 47s (đo bằng script, gồm cả gọi các endpoint)
+
+=== make test lần 1 ===
+CASE 01: PASS (1/1 kiểm tra)
+CASE 02: PASS (1/1 kiểm tra)
+CASE 03: PASS (1/1 kiểm tra)
+CASE 04: PASS (6/6 kiểm tra)
+CASE 05: PASS (1/1 kiểm tra)
+CASE 06: PASS (1/1 kiểm tra)
+CASE 07: PASS (1/1 kiểm tra)
+CASE 08: PASS (2/2 kiểm tra)
+CASE 09: PASS (1/1 kiểm tra)
+CASE 10: PASS (1/1 kiểm tra)
+{"cases_passed": 10, "cases_total": 10, "checks_passed": 16, "checks_total": 16}
+16
+=== make test lần 2 ===
+CASE 01: PASS (1/1 kiểm tra)
+CASE 02: PASS (1/1 kiểm tra)
+CASE 03: PASS (1/1 kiểm tra)
+CASE 04: PASS (6/6 kiểm tra)
+CASE 05: PASS (1/1 kiểm tra)
+CASE 06: PASS (1/1 kiểm tra)
+CASE 07: PASS (1/1 kiểm tra)
+CASE 08: PASS (2/2 kiểm tra)
+CASE 09: PASS (1/1 kiểm tra)
+CASE 10: PASS (1/1 kiểm tra)
+{"cases_passed": 10, "cases_total": 10, "checks_passed": 16, "checks_total": 16}
+16
+=== make test lần 3 ===
+CASE 01: PASS (1/1 kiểm tra)
+CASE 02: PASS (1/1 kiểm tra)
+CASE 03: PASS (1/1 kiểm tra)
+CASE 04: PASS (6/6 kiểm tra)
+CASE 05: PASS (1/1 kiểm tra)
+CASE 06: PASS (1/1 kiểm tra)
+CASE 07: PASS (1/1 kiểm tra)
+CASE 08: PASS (2/2 kiểm tra)
+CASE 09: PASS (1/1 kiểm tra)
+CASE 10: PASS (1/1 kiểm tra)
+{"cases_passed": 10, "cases_total": 10, "checks_passed": 16, "checks_total": 16}
+16

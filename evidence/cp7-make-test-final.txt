@@ -1,0 +1,3 @@
+# make test chạy lại lần cuối, sau CP3/CP4/demo
+EXIT=0
+10 of 10 cases PASS; {"cases_passed": 10, "cases_total": 10, "checks_passed": 16, "checks_total": 16}

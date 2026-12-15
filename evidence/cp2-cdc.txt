@@ -1,0 +1,17 @@
+CP2 · 2026-12-15T11:32:55.246Z
+Seed xác định: scripts/gen_seed.py chạy 2 lần -> sha256 giống nhau (597c0d44...aae570)
+Nạp schema db/schema.sql và seed: crm.accounts=200, erp.orders=2000
+Kafka topic vin.crm.accounts offset=200 (snapshot), vin.erp.orders offset=2000 (snapshot)
+Connector day28-pg: state RUNNING, task RUNNING
+CDC: UPDATE credit_limit_vnd của C-0001 -> offset vin.crm.accounts:0 từ 200 lên 201 sau 7,5 giây
+Chưa có: topic vin.erp.credit_requests (bảng đang rỗng, Debezium chỉ tạo topic khi có sự kiện đầu tiên)
+
+Docker stats (lúc chạy):
+vin-day28-connect-1 504.6MiB / 1.5GiB
+vin-day28-kafka-1 559.6MiB / 1.5GiB
+vin-day28-litellm-1 969.7MiB / 1GiB
+vin-day28-qdrant-1 38.39MiB / 512MiB
+vin-day28-postgres-1 66.82MiB / 1GiB
+vin-day28-minio-1 69.01MiB / 512MiB
+d21lab-qdrant 236.8MiB / 3GiB
+d21lab-pg 962.2MiB / 3GiB

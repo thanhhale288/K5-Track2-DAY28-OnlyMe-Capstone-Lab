@@ -1,0 +1,23 @@
+CP4 (Gateway, MCP, A2A) · 2026-12-15T12:04:42.099Z
+Kiểm tra: python3 tests/cp4_check.py
+PASS 1. tools/list qua gateway có đủ công cụ  [9 công cụ]
+PASS 2. gateway từ chối khi thiếu token  [HTTP 401]
+PASS 2. gateway từ chối token giả  [HTTP 401]
+PASS 2. MCP server từ chối khi gọi trực tiếp không token  [HTTP 401]
+PASS 3. viewer gọi read_erp qua gateway -> 403  [HTTP 403]
+PASS 3. viewer gọi read_erp trực tiếp mcp-data -> 403  [HTTP 403]
+PASS 3. viewer vẫn đọc được CRM  [HTTP 200]
+PASS 4. viewer tạo yêu cầu -> 403, không có dòng mới  [HTTP 403, 1->1]
+PASS 5. gọi create_credit_request 2 lần cùng key -> cùng mã và 1 dòng  [R-1001, R-1001, rows=1]
+PASS 6. người tạo tự duyệt -> 403  [HTTP 403]
+PASS 6. analyst khác duyệt -> submitted  [status=submitted]
+PASS 7. query_gold trả Gold và gold_version  [6]
+PASS 7. get_lineage trả manifest và lineage  [HTTP 200]
+PASS 8. viewer không thấy tài liệu analyst  [['DOC-CREDIT-01']]
+PASS 8. analyst thấy tài liệu analyst  [['DOC-CREDIT-01', 'DOC-VENDOR-07', 'DOC-CREDIT-02']]
+PASS 9. agent card đọc được không cần token  [HTTP 200]
+PASS 9. gửi tác vụ không token -> 401  [HTTP 401]
+PASS 9. tác vụ A2A có token -> completed, trích tài liệu, không tạo yêu cầu  [['DOC-CREDIT-01', 'DOC-VENDOR-07', 'DOC-CREDIT-02']]
+PASS 9. ask_research_agent qua gateway  [HTTP 200]
+
+Tổng: 19 kiểm tra, exit=0

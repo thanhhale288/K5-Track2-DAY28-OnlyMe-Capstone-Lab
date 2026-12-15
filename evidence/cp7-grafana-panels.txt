@@ -1,0 +1,2 @@
+# Truy vấn từng panel Grafana trên Prometheus (có dữ liệu = số series > 0)
+{"panels_with_data": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "panels_empty_targets": [9, 15], "rules": ["PipelineStalled", "ScrapeDown"], "firing": []}

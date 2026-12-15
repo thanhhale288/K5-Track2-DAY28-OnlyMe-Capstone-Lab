@@ -1,0 +1,77 @@
+PASS A. Gold có bản ghi C-0002  [gold_version=1]
+PASS B. sửa nguồn -> gold_version tăng  [1 -> 2]
+PASS B. sửa nguồn -> GET /facts đổi hạn mức  [431000000]
+PASS C. contract_check trả 422 khi vượt trần SMB  [{'bronze': 200, 'silver': 200, 'contract': 422}]
+PASS C. silver_to_gold bị chặn (409) khi contract chưa đạt  [{'detail': 'contract chưa đạt, không xây Gold'}]
+PASS C. Gold không đổi khi contract lỗi  [gold_version=2]
+PASS C. sửa lại -> contract xanh, Gold công bố  [{'bronze': 200, 'silver': 200, 'contract': 200, 'gold': 200, 'publish': 200}]
+PASS D. khách đã xóa không còn trong Gold  [HTTP 404]
+PASS E. chạy lại bronze 2 lần: không có sự kiện mới  [0, 0]
+PASS F. nạp tài liệu vào Qdrant  [{'docs': 3}]
+PASS F. tìm kiếm (analyst) trả tài liệu tín dụng ở vị trí 1  [DOC-CREDIT-01]
+PASS F. tìm kiếm (viewer) không thấy tài liệu chỉ dành cho analyst  [[{'score': 0.39616412, 'doc_id': 'DOC-CREDIT-01', 'role': 'viewer', 'title': 'Điều kiện nâng hạn mức tín dụng', 'text': 'Khách hàng được xem xét nâng hạn mức kh]
+{
+ "all_passed": true,
+ "results": [
+  {
+   "check": "A. Gold có bản ghi C-0002",
+   "ok": true,
+   "detail": "gold_version=1"
+  },
+  {
+   "check": "B. sửa nguồn -> gold_version tăng",
+   "ok": true,
+   "detail": "1 -> 2"
+  },
+  {
+   "check": "B. sửa nguồn -> GET /facts đổi hạn mức",
+   "ok": true,
+   "detail": "431000000"
+  },
+  {
+   "check": "C. contract_check trả 422 khi vượt trần SMB",
+   "ok": true,
+   "detail": "{'bronze': 200, 'silver': 200, 'contract': 422}"
+  },
+  {
+   "check": "C. silver_to_gold bị chặn (409) khi contract chưa đạt",
+   "ok": true,
+   "detail": "{'detail': 'contract chưa đạt, không xây Gold'}"
+  },
+  {
+   "check": "C. Gold không đổi khi contract lỗi",
+   "ok": true,
+   "detail": "gold_version=2"
+  },
+  {
+   "check": "C. sửa lại -> contract xanh, Gold công bố",
+   "ok": true,
+   "detail": "{'bronze': 200, 'silver': 200, 'contract': 200, 'gold': 200, 'publish': 200}"
+  },
+  {
+   "check": "D. khách đã xóa không còn trong Gold",
+   "ok": true,
+   "detail": "HTTP 404"
+  },
+  {
+   "check": "E. chạy lại bronze 2 lần: không có sự kiện mới",
+   "ok": true,
+   "detail": "0, 0"
+  },
+  {
+   "check": "F. nạp tài liệu vào Qdrant",
+   "ok": true,
+   "detail": "{'docs': 3}"
+  },
+  {
+   "check": "F. tìm kiếm (analyst) trả tài liệu tín dụng ở vị trí 1",
+   "ok": true,
+   "detail": "DOC-CREDIT-01"
+  },
+  {
+   "check": "F. tìm kiếm (viewer) không thấy tài liệu chỉ dành cho analyst",
+   "ok": true,
+   "detail": "[{'score': 0.39616412, 'doc_id': 'DOC-CREDIT-01', 'role': 'viewer', 'title': 'Điều kiện nâng hạn mức tín dụng', 'text': 'Khách hàng được xem xét nâng hạn mức kh"
+  }
+ ]
+}
